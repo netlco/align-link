@@ -1,0 +1,64 @@
+Align Link for Windows, test version with ASIO
+==============================================
+
+Align Link lets Align use every input of your audio interface, not only 2. It runs quietly in the background on
+this PC and starts by itself each time you sign in to Windows. It needs no administrator rights.
+
+This is a test version. Tell us what it shows for your interface, and anything that looks wrong.
+
+Which inputs it sees
+--------------------
+This version lists your interface twice, each under its own name:
+
+- ASIO: your interface through its maker's own driver, called ASIO, under the driver's name (for example
+  "Focusrite USB ASIO" or "Dante Virtual Soundcard"). This shows every input and output the driver
+  offers, which on a large desk or a network card (a Behringer WING over USB, Dante Virtual Soundcard and similar)
+  is far more than Windows shows. Pick this one for a multichannel measurement.
+- Windows: the inputs that Windows' own sound settings show (Settings, System, Sound, Input), under the name
+  Windows gives them.
+
+Some ASIO drivers let only one program use them at a time. If Align Link cannot open the ASIO entry while another
+program (Smaart, a recording program) has the same interface open, close that program, or pick the Windows entry.
+
+Install
+-------
+1. Right-click Align-Link-windows.zip and choose Extract All, then Extract.
+2. Double-click "Align Link.exe".
+3. Windows may say "Windows protected your PC". This is because Align Link is not yet signed with a paid
+   certificate. Click "More info", check that the file name reads Align Link.exe, then click "Run anyway".
+   Your browser may also ask whether to keep the download: choose Keep (in Edge: the three dots, Keep, Show more,
+   Keep anyway).
+4. Nothing opens on screen: that is expected. Align Link copies itself to
+   %LOCALAPPDATA%\Programs\Align Link, starts there, and starts again at every sign-in. You may delete the
+   downloaded zip and the extracted folder.
+5. In Align, open Config, I-O Config, Input, and turn on "Use Align Link". Your interface appears twice: pick the
+   ASIO driver's name for every channel. If the browser asks whether align.netlco.com may reach devices on your network or this
+   computer, allow it: that is how the page talks to Align Link on this PC.
+
+A newer version installs the same way: double-click the new Align Link.exe, and it replaces the one running.
+
+If Windows says "Smart App Control blocked an app"
+--------------------------------------------------
+On a Windows 11 PC with Smart App Control turned on, Windows blocks programs that are not signed, and it offers no
+"Run anyway". Align Link cannot run on that PC until it is signed. Tell us, and we will let you know when the signed
+version is ready. (You can see the setting in Windows Security, App and browser control, Smart App Control.)
+
+If Align says Align Link is not running
+---------------------------------------
+Double-click Align Link.exe once more, or sign out of Windows and back in. Then turn "Use Align Link" off and on.
+
+Turn it off or remove it
+------------------------
+- Stop it starting at sign-in: Settings, Apps, Startup, switch off Align Link (or Task Manager, Startup apps).
+- Remove it: sign out and back in with it switched off, then delete the folder %LOCALAPPDATA%\Programs\Align Link.
+
+If something goes wrong
+-----------------------
+Align Link keeps a short log at %LOCALAPPDATA%\Align Link\Align Link.log. Send it to us with what you saw.
+
+Licence
+-------
+Align Link is free software under the GNU General Public License, version 3. Its source is at
+github.com/netlco/align-link.
+
+ASIO is a trademark of Steinberg Media Technologies GmbH, registered in Europe and other countries.

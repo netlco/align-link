@@ -4,8 +4,9 @@
 # Writes <out dir>/Align Link.exe and <out dir>/Align-Link-windows.zip (the exe and HOW-TO-INSTALL.txt), and prints
 # the zip's sha256.
 #
-# WASAPI ONLY BY DEFAULT: the exe that ships carries no ASIO SDK code, as the SDK's licence is not settled (README,
-# "ASIO licence"). ALIGN_LINK_ASIO=1 builds with the `asio` feature too (ASIO, then WASAPI), for testing here only.
+# WASAPI ONLY BY DEFAULT: the exe buyers get from Align carries no ASIO SDK code. ALIGN_LINK_ASIO=1 builds with the
+# `asio` feature too (ASIO, then WASAPI) and packs HOW-TO-INSTALL-ASIO.txt; since 26 Nov 2026 that build may ship
+# under the SDK's GPLv3 licence (README, "ASIO licence"), first as a test version.
 #
 # Needs, all free and per user (no admin): Rust's x86_64-pc-windows-gnu toolchain (rustup), and WinLibs GCC on the
 # MSVCRT runtime that this Rust target links against (its linker; with ASIO also g++ for the SDK's C++, dlltool and
@@ -63,7 +64,10 @@ if ! build; then
 fi
 mkdir -p "$out"
 cp "$release/align-helper.exe" "$out/Align Link.exe"
-cp "$here/HOW-TO-INSTALL.txt" "$out/HOW-TO-INSTALL.txt"
+# The ASIO build carries its own notes: both entries it lists, and the ASIO notice the SDK's licence asks for (§3).
+howto="$here/HOW-TO-INSTALL.txt"
+[ "$asio" = 1 ] && howto="$here/HOW-TO-INSTALL-ASIO.txt"
+cp "$howto" "$out/HOW-TO-INSTALL.txt"
 rm -f "$out/Align-Link-windows.zip"
 # Windows' own tar (bsdtar, in System32 since Windows 10 1803) writes the zip, with no extra tool and no console window.
 (cd "$out" && /c/Windows/System32/tar.exe -a -c -f Align-Link-windows.zip "Align Link.exe" HOW-TO-INSTALL.txt)
