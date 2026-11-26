@@ -1,0 +1,15 @@
+Align Link
+Copyright (C) 2026 Nomad Enterprise TechSolutions Limited (NETLCO), Trinidad and Tobago.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, version 3 (GPL-3.0-only). It is distributed in the
+hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for the full text.
+
+ASIO is a trademark and software of Steinberg Media Technologies GmbH. The Windows build with the asio feature
+uses Steinberg's ASIO SDK under its GPLv3 licence; the SDK is downloaded at build time and is not in this tree.
+
+Align, Align Link and the Align logo (mac/AppIcon.png) are names and marks of NETLCO. The licence covers the
+code; it grants no right to use the names or the logo for another product.
+
+Align itself (align.netlco.com) is a separate program and is not part of this repository or this licence.

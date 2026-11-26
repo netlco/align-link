@@ -1,0 +1,39 @@
+Align Link for Linux
+====================
+
+Align Link lets Align use every input of your audio interface, not only 2. It runs quietly in the background and
+starts by itself each time you log in. It needs no root and no sudo: everything goes in your own home folder.
+
+It needs ALSA's library, libasound2, which every desktop distribution already has (Debian and Ubuntu:
+sudo apt install libasound2; Fedora: sudo dnf install alsa-lib). Where JACK or PipeWire's JACK is running, it lists
+those devices too.
+
+Install
+-------
+1. Unpack Align-Link-linux.tar.gz (double-click it in your file manager, or: tar -xzf Align-Link-linux.tar.gz).
+2. Open a terminal in the unpacked folder and run:
+     chmod +x align-link
+     ./align-link --install
+   It copies itself to ~/.local/bin/align-link, starts there in the background, and starts again at every login
+   (~/.config/autostart/align-link.desktop). You may delete the download and the unpacked folder.
+3. In Align, open Config, I-O Config, Input, and turn on "Use Align Link". Your interface appears with its full
+   channel count. If the browser asks whether align.netlco.com may reach devices on your network or this computer,
+   allow it: that is how the page talks to Align Link on this computer.
+
+A newer version installs the same way: run ./align-link --install from the new download, and it replaces the one
+running.
+
+If Align says Align Link is not running
+---------------------------------------
+In a terminal, run ~/.local/bin/align-link --install again, or log out and back in. Then turn "Use Align Link" off
+and on.
+
+Turn it off or remove it
+------------------------
+- Stop it starting at login: ~/.local/bin/align-link --uninstall
+  The copy running now stops when you log out (or at once: pkill -f align-link).
+- Remove it: after --uninstall, delete ~/.local/bin/align-link.
+
+If something goes wrong
+-----------------------
+Align Link keeps a short log at ~/.local/state/align-link.log. Send it to us with what you saw.

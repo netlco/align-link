@@ -1,0 +1,48 @@
+Align Link for Windows
+======================
+
+Align Link lets Align use every input of your audio interface, not only 2. It runs quietly in the background on
+this PC and starts by itself each time you sign in to Windows. It needs no administrator rights.
+
+Which inputs it sees
+--------------------
+This version reads the inputs that Windows' own sound settings show (Settings, System, Sound, Input). Most
+interfaces show all their inputs there. Some large desks and network cards (a Behringer WING over USB, Dante Virtual
+Soundcard and similar) show only some of their inputs to Windows, and all of them only through their maker's own
+driver, called ASIO. Align Link does not use ASIO yet; that comes in a later version.
+
+Install
+-------
+1. Right-click Align-Link-windows.zip and choose Extract All, then Extract.
+2. Double-click "Align Link.exe".
+3. Windows may say "Windows protected your PC". This is because Align Link is not yet signed with a paid
+   certificate. Click "More info", check that the file name reads Align Link.exe, then click "Run anyway".
+   Your browser may also ask whether to keep the download: choose Keep (in Edge: the three dots, Keep, Show more,
+   Keep anyway).
+4. Nothing opens on screen: that is expected. Align Link copies itself to
+   %LOCALAPPDATA%\Programs\Align Link, starts there, and starts again at every sign-in. You may delete the
+   downloaded zip and the extracted folder.
+5. In Align, open Config, I-O Config, Input, and turn on "Use Align Link". Your interface appears with the inputs
+   Windows shows for it. If the browser asks whether align.netlco.com may reach devices on your network or this
+   computer, allow it: that is how the page talks to Align Link on this PC.
+
+A newer version installs the same way: double-click the new Align Link.exe, and it replaces the one running.
+
+If Windows says "Smart App Control blocked an app"
+--------------------------------------------------
+On a Windows 11 PC with Smart App Control turned on, Windows blocks programs that are not signed, and it offers no
+"Run anyway". Align Link cannot run on that PC until it is signed. Tell us, and we will let you know when the signed
+version is ready. (You can see the setting in Windows Security, App and browser control, Smart App Control.)
+
+If Align says Align Link is not running
+---------------------------------------
+Double-click Align Link.exe once more, or sign out of Windows and back in. Then turn "Use Align Link" off and on.
+
+Turn it off or remove it
+------------------------
+- Stop it starting at sign-in: Settings, Apps, Startup, switch off Align Link (or Task Manager, Startup apps).
+- Remove it: sign out and back in with it switched off, then delete the folder %LOCALAPPDATA%\Programs\Align Link.
+
+If something goes wrong
+-----------------------
+Align Link keeps a short log at %LOCALAPPDATA%\Align Link\Align Link.log. Send it to us with what you saw.
